@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Varandinha Nordestina — Delivery & Cardápio Digital</title>
+  <meta name="description" content="Sabor nordestino que dá gosto! Peça tapiocas, cuscuz recheado, petiscos, porções, sopas e bebidas na Varandinha Nordestina em Pitangui, Extremoz - RN." />
+
+  <!-- PWA & Mobile Meta -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#C97D28" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Varandinha" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/images/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/images/icon-192.png" />
+
+  <!-- Tipografia oficial do Delivo UI Kit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Splash Screen (Delivo Screen 01) -->
+  <div id="splashScreen" class="splash-screen" aria-hidden="true">
+    <div class="splash-emblem">
+      <img src="./assets/images/icon-512.png" alt="Varandinha Nordestina" />
+    </div>
+    <div class="splash-title">Varandinha <span>Nordestina</span></div>
+    <div class="splash-sub">Sabor nordestino que dá gosto!</div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="appToast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Item adicionado à sacola!</span>
+  </div>
+
+  <!-- App Container Mobile -->
+  <div class="app-shell">
+    <main class="app-views">
+
+      <!-- =====================================================
+           ABA 1: INÍCIO / CARDÁPIO (Delivo Screen 30 & 31)
+           ===================================================== -->
+      <section id="view-home" class="view-panel is-active">
+        <header class="home-hero-header">
+          <div class="header-top-row">
+            <button class="brand-avatar-btn" data-go-tab="profile" aria-label="Sobre a Varandinha Nordestina">
+              <img src="./assets/images/icon-192.png" alt="Logo Varandinha" />
+            </button>
+
+            <button class="location-pill" id="headerAddressBtn" aria-label="Ver localização e entrega">
+              <span class="location-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                Entrega R$ 5,00 • Pitangui
+              </span>
+              <span class="location-address">
+                Principal de Pitangui, Extremoz
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </button>
+
+            <button class="header-icon-btn" id="openInstallFromHeader" aria-label="Instalar aplicativo ou ver informações">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span class="header-dot-badge"></span>
+            </button>
+          </div>
+
+          <div class="hero-greeting">
+            <div class="hero-greeting-eyebrow">
+              <span class="status-dot-live"></span>
+              Varandinha Nordestina • Pitangui, RN
+            </div>
+            <h1>O que vai pedir hoje?</h1>
+          </div>
+
+          <div class="search-bar-box">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              id="searchInput"
+              class="search-bar-input"
+              type="search"
+              placeholder="Buscar tapioca, cuscuz, camarão..."
+              autocomplete="off"
+            />
+            <button id="clearSearchBtn" class="search-clear-btn" aria-label="Limpar busca">✕</button>
+            <button id="openFilterBtn" class="filter-trigger-btn" aria-label="Abrir filtros">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="4" y1="6" x2="20" y2="6"/>
+                <circle cx="9" cy="6" r="2" fill="currentColor"/>
+                <line x1="4" y1="12" x2="20" y2="12"/>
+                <circle cx="15" cy="12" r="2" fill="currentColor"/>
+                <line x1="4" y1="18" x2="20" y2="18"/>
+                <circle cx="10" cy="18" r="2" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Banner de Instalação PWA -->
+        <div id="pwaInstallBanner" class="pwa-install-banner">
+          <img src="./assets/images/icon-192.png" alt="Ícone App" />
+          <div class="pwa-install-copy">
+            <strong>Instale o App Varandinha</strong>
+            <span>Peça mais rápido direto da tela inicial</span>
+          </div>
+          <button id="pwaInstallActionBtn" class="btn-pwa-small">Instalar</button>
+        </div>
+
+        <!-- Chips de Filtros Ativos -->
+        <div id="activeFilterBar" class="active-filter-bar"></div>
+
+        <!-- Categorias Horizontais -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">Categorias</h2>
+            <button class="section-action" id="resetCatBtn">Ver todos (27)</button>
+          </div>
+          <div id="categoriesStrip" class="categories-strip"></div>
+        </div>
+
+        <!-- Buscas Recentes (aparece ao focar na busca) -->
+        <div id="recentSearchesBlock" class="section-block" style="display:none;">
+          <div class="section-header">
+            <h2 class="section-title">Buscas rápidas</h2>
+            <button class="section-action" id="clearRecentsBtn">Limpar</button>
+          </div>
+          <div id="recentSearchesList" class="recent-chips-row"></div>
+        </div>
+
+        <!-- Destaques da Casa (Carrossel estilo Super Deals) -->
+        <div id="featuredSection" class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">Destaques da Casa 🔥</h2>
+            <span class="section-action">Mais pedidos</span>
+          </div>
+          <div id="featuredCarousel" class="deals-carousel"></div>
+        </div>
+
+        <!-- Banner Promocional (Foto real da casa) -->
+        <div id="promoBanner" class="promo-banner">
+          <div class="promo-copy">
+            <span class="promo-eyebrow">Pitangui • Extremoz</span>
+            <h3>Entrega por apenas R$ 5,00</h3>
+            <p>Ou retire grátis na Principal de Pitangui, próximo à farmácia.</p>
+            <button class="promo-cta" id="bannerGoPetiscos">Ver Petiscos →</button>
+          </div>
+          <div class="promo-photo">
+            <img src="./assets/images/banner-mesa-real.jpg" alt="Pratos reais da Varandinha Nordestina" />
+          </div>
+        </div>
+
+        <!-- Cardápio Completo -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title" id="menuSectionHeading">Cardápio Completo</h2>
+            <span class="section-action" id="menuResultCount">27 itens</span>
+          </div>
+          <div id="menuContainer"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           ABA 2: SACOLA & CHECKOUT (Delivo Screens 35-37)
+           ===================================================== -->
+      <section id="view-cart" class="view-panel">
+        <div class="page-top-bar">
+          <h2>Minha Sacola</h2>
+          <button id="clearCartBtn" class="page-top-action danger" style="display:none;">Limpar</button>
+        </div>
+
+        <div id="cartContainer" class="cart-content"></div>
+      </section>
+
+      <!-- =====================================================
+           ABA 3: FAVORITOS
+           ===================================================== -->
+      <section id="view-favorites" class="view-panel">
+        <div class="page-top-bar">
+          <h2>Meus Favoritos</h2>
+          <span id="favoritesCountLabel" class="page-top-action">0 salvos</span>
+        </div>
+
+        <div id="favoritesContainer" class="section-block" style="padding-bottom: 24px;"></div>
+      </section>
+
+      <!-- =====================================================
+           ABA 4: A CASA / PERFIL & PEDIDOS (Delivo Screen 47)
+           ===================================================== -->
+      <section id="view-profile" class="view-panel">
+        <div class="page-top-bar">
+          <h2>A Casa &amp; Pedidos</h2>
+          <a href="https://wa.me/5584992067898" target="_blank" rel="noopener" class="page-top-action">WhatsApp</a>
+        </div>
+
+        <div id="profileContainer" class="profile-content"></div>
+      </section>
+    </main>
+
+    <!-- Barra Flutuante "Ver Sacola" -->
+    <button id="floatingCartBar" class="floating-cart-bar" aria-label="Abrir sacola de compras">
+      <div class="floating-cart-left">
+        <span id="floatingCartCount" class="floating-cart-count">0</span>
+        <span class="floating-cart-label">Ver minha sacola</span>
+      </div>
+      <span id="floatingCartTotal" class="floating-cart-total">R$ 0,00</span>
+    </button>
+
+    <!-- Bottom Navigation Bar (Delivo Style) -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item is-active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span>Início</span>
+      </button>
+
+      <button class="nav-item" data-tab="cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span>Sacola</span>
+        <span id="navCartBadge" class="nav-badge">0</span>
+      </button>
+
+      <button class="nav-item" data-tab="favorites">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span>Favoritos</span>
+      </button>
+
+      <button class="nav-item" data-tab="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>A Casa</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: DETALHE DO PRODUTO (Delivo Screen 33)
+       ========================================================= -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-sheet">
+      <div id="detailScrollContent" class="detail-scroll"></div>
+      <div class="detail-footer">
+        <div class="qty-stepper">
+          <button id="detailQtyMinus" class="qty-btn" aria-label="Diminuir quantidade">−</button>
+          <span id="detailQtyValue" class="qty-value">1</span>
+          <button id="detailQtyPlus" class="qty-btn plus" aria-label="Aumentar quantidade">+</button>
+        </div>
+        <button id="detailAddBtn" class="btn-gold-primary">
+          Adicionar • R$ 0,00
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: FILTROS (Delivo Screen 32)
+       ========================================================= -->
+  <div id="filterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="filter-sheet">
+      <div class="sheet-handle"></div>
+      <div class="filter-header">
+        <h3>Filtrar Cardápio</h3>
+        <button id="closeFilterBtn" class="circle-glass-btn" style="width:34px;height:34px;" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-label">
+          <strong>Preço máximo</strong>
+          <span id="filterPriceLabel">Até R$ 65,00</span>
+        </div>
+        <input id="filterPriceRange" class="range-slider" type="range" min="10" max="65" step="5" value="65" />
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-label"><strong>Ordenar por</strong></div>
+        <div id="filterSortPills" class="filter-pills-wrap">
+          <button class="filter-pill-btn is-active" data-sort="default">Padrão</button>
+          <button class="filter-pill-btn" data-sort="price-asc">Menor preço</button>
+          <button class="filter-pill-btn" data-sort="price-desc">Maior preço</button>
+          <button class="filter-pill-btn" data-sort="featured">Mais pedidos</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-label"><strong>Categoria</strong></div>
+        <div id="filterCategoryPills" class="filter-pills-wrap"></div>
+      </div>
+
+      <div class="filter-actions">
+        <button id="clearFiltersModalBtn" class="btn-outline-gold">Limpar</button>
+        <button id="applyFiltersModalBtn" class="btn-gold-primary">Aplicar Filtros</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: PEDIDO CONFIRMADO & ENVIO WHATSAPP (Delivo 40-44)
+       ========================================================= -->
+  <div id="orderSuccessModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="success-sheet" id="orderSuccessContent"></div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: INSTALAÇÃO PWA (Android / iPhone)
+       ========================================================= -->
+  <div id="installGuideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="filter-sheet">
+      <div class="sheet-handle"></div>
+      <div class="filter-header">
+        <h3>Instalar App no Celular</h3>
+        <button id="closeInstallGuideBtn" class="circle-glass-btn" style="width:34px;height:34px;" aria-label="Fechar">✕</button>
+      </div>
+      <div id="installGuideBody" style="display:flex;flex-direction:column;gap:12px;font-size:0.84rem;color:var(--text-secondary);line-height:1.5;"></div>
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

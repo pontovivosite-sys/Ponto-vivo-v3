@@ -1,0 +1,27 @@
+{
+  "name": "Varandinha Nordestina",
+  "short_name": "Varandinha",
+  "description": "Sabor nordestino que dá gosto! Peça tapiocas, cuscuz recheado, petiscos, porções, sopas e bebidas em Pitangui, Extremoz - RN.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140D08",
+  "theme_color": "#C97D28",
+  "lang": "pt-BR",
+  "categories": ["food", "shopping"],
+  "icons": [
+    {
+      "src": "./assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

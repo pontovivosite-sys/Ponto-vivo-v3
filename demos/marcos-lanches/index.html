@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcos Lanches — Cardápio QR de Mesa &amp; PDV | Demonstração PontoVivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0E1117;
+      --surface: #161B26;
+      --card: #1E2534;
+      --orange: #F97316;
+      --green: #10B981;
+      --blue: #3B82F6;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--white); line-height: 1.5; padding-bottom: 84px; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(14,17,23,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; display: block; }
+    .brand span { font-size: 11px; color: var(--orange); font-weight: 700; }
+    .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .mode-switch button { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .mode-switch button.active { background: var(--orange); color: #fff; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 16px; }
+    .mesa-banner { background: linear-gradient(135deg, #EA580C, #F97316); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+    .mesa-banner small { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; }
+    .mesa-banner h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; margin: 4px 0; }
+    .mesa-banner p { font-size: 13px; opacity: 0.92; }
+    .status-tracker { background: var(--surface); border: 1px solid var(--green); border-radius: 16px; padding: 16px; margin-bottom: 16px; display: none; }
+    .status-tracker.show { display: block; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .step-pill { background: var(--card); border-radius: 10px; padding: 8px 6px; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--border); }
+    .step-pill.done { background: rgba(16,185,129,0.16); color: #34D399; border-color: var(--green); }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .cat { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .cat.active { background: #fff; color: #0E1117; border-color: #fff; }
+    .menu-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .menu-item.hidden { display: none; }
+    .menu-item h3 { font-size: 15px; margin-bottom: 3px; }
+    .menu-item p { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .menu-item strong { color: #34D399; font-size: 14px; }
+    .btn-add { background: var(--orange); color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .pdv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    .mesa-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; }
+    .mesa-card.busy { border-color: var(--orange); }
+    .mesa-card.ready { border-color: var(--green); }
+    .mesa-card h3 { font-size: 16px; margin-bottom: 4px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+    .b-orange { background: rgba(249,115,22,0.18); color: #FB923C; }
+    .b-green { background: rgba(16,185,129,0.18); color: #34D399; }
+    .b-muted { background: var(--card); color: var(--muted); }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn-send { background: var(--green); color: #052016; border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .btn-send:disabled { background: #334155; color: #94A3B8; cursor: not-allowed; }
+    .hidden-view { display: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>🍔 Marcos Lanches</strong>
+      <span>Cardápio QR + PDV Tempo Real</span>
+    </div>
+    <div class="mode-switch">
+      <button type="button" class="active" id="btnViewMesa">Mesa 01</button>
+      <button type="button" id="btnViewPdv">Painel PDV</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- VISÃO CLIENTE NA MESA (QR CODE) -->
+    <section id="viewMesa">
+      <div class="mesa-banner">
+        <small>Atendimento por QR Code • Mesa 01</small>
+        <h1>Peça direto da sua mesa</h1>
+        <p>Sem precisar baixar app. Seu pedido vai direto para o PDV da cozinha e você acompanha o preparo ao vivo.</p>
+      </div>
+
+      <div class="status-tracker" id="tracker">
+        <strong style="color:#34D399; font-size:14px;">Pedido #104 na Mesa 01</strong>
+        <p id="trackerMsg" style="font-size:12.5px; color:#CBD5E1; margin-top:4px;">Enviado para a cozinha!</p>
+        <div class="steps">
+          <div class="step-pill done" id="st1">1. Enviado</div>
+          <div class="step-pill" id="st2">2. Em Preparo</div>
+          <div class="step-pill" id="st3">3. Saiu p/ Mesa</div>
+        </div>
+      </div>
+
+      <div class="cats">
+        <button type="button" class="cat active" data-c="todos">Todos</button>
+        <button type="button" class="cat" data-c="lanches">Lanches</button>
+        <button type="button" class="cat" data-c="porcoes">Porções</button>
+        <button type="button" class="cat" data-c="bebidas">Bebidas</button>
+      </div>
+
+      <div id="menuList">
+        <article class="menu-item" data-c="lanches">
+          <div>
+            <h3>X-Tudo do Marcos</h3>
+            <p>Hambúrguer artesanal, queijo, presunto, bacon, ovo, salada e molho especial.</p>
+            <strong>R$ 24,00</strong>
+          </div>
+          <button type="button" class="btn-add" data-n="X-Tudo do Marcos" data-p="24">+ Pedir</button>
+        </article>
+        <article class="menu-item" data-c="lanches">
+          <div>
+            <h3>X-Bacon Duplo</h3>
+            <p>Dois blends na chapa, duplo cheddar cremoso e bacon crocante.</p>
+            <strong>R$ 26,00</strong>
+          </div>
+          <button type="button" class="btn-add" data-n="X-Bacon Duplo" data-p="26">+ Pedir</button>
+        </article>
+        <article class="menu-item" data-c="porcoes">
+          <div>
+            <h3>Batata com Cheddar e Bacon</h3>
+            <p>Porção generosa de batata frita crocante com cheddar e bacon (+ R$ 5,00 extra).</p>
+            <strong>R$ 22,00</strong>
+          </div>
+          <button type="button" class="btn-add" data-n="Batata Cheddar e Bacon" data-p="22">+ Pedir</button>
+        </article>
+        <article class="menu-item" data-c="bebidas">
+          <div>
+            <h3>Suco Natural 400ml</h3>
+            <p>Laranja, maracujá, acerola ou goiaba (opção ao leite + R$ 2,00).</p>
+            <strong>R$ 8,00</strong>
+          </div>
+          <button type="button" class="btn-add" data-n="Suco Natural 400ml" data-p="8">+ Pedir</button>
+        </article>
+        <article class="menu-item" data-c="bebidas">
+          <div>
+            <h3>Refrigerante Lata 350ml</h3>
+            <p>Coca-Cola, Guaraná ou Fanta bem gelada.</p>
+            <strong>R$ 6,00</strong>
+          </div>
+          <button type="button" class="btn-add" data-n="Refrigerante Lata" data-p="6">+ Pedir</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- VISÃO PDV (BALCÃO / COZINHA / MESAS) -->
+    <section id="viewPdv" class="hidden-view">
+      <div class="mesa-banner" style="background: linear-gradient(135deg, #1E3A8A, #2563EB);">
+        <small>Painel PDV • Balcão &amp; Cozinha</small>
+        <h1>Mapa de Mesas ao Vivo</h1>
+        <p>Acompanhe comandas, status de preparo e fechamento de conta em tempo real no celular ou PC.</p>
+      </div>
+
+      <div class="pdv-grid">
+        <div class="mesa-card busy" id="pdvMesa01">
+          <span class="badge b-orange" id="pdvM1Badge">Aguardando pedido</span>
+          <h3>Mesa 01</h3>
+          <p id="pdvM1Items" style="font-size:12px; color:#94A3B8; margin-bottom:8px;">Faça um pedido na aba Mesa 01 para testar!</p>
+          <strong id="pdvM1Total" style="font-size:18px;">R$ 0,00</strong>
+        </div>
+        <div class="mesa-card ready">
+          <span class="badge b-green">Em Preparo</span>
+          <h3>Mesa 04</h3>
+          <p style="font-size:12px; color:#94A3B8; margin-bottom:8px;">2x X-Bacon Duplo • 2x Suco Natural</p>
+          <strong style="font-size:18px;">R$ 68,00</strong>
+        </div>
+        <div class="mesa-card busy">
+          <span class="badge b-orange">Conta Solicitada</span>
+          <h3>Mesa 07</h3>
+          <p style="font-size:12px; color:#94A3B8; margin-bottom:8px;">1x Batata Cheddar • 3x Refri Lata</p>
+          <strong style="font-size:18px;">R$ 40,00</strong>
+        </div>
+        <div class="mesa-card">
+          <span class="badge b-muted">Livre</span>
+          <h3>Mesa 09</h3>
+          <p style="font-size:12px; color:#94A3B8; margin-bottom:8px;">Pronta para QR Code</p>
+          <strong style="font-size:18px; color:#64748B;">R$ 0,00</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-bar" id="bottomBar">
+    <div>
+      <small style="display:block; font-size:11px; color:#94A3B8;">Total Mesa 01 (<span id="qtd">0</span> itens)</small>
+      <strong id="totalVal" style="font-size:18px;">R$ 0,00</strong>
+    </div>
+    <button type="button" class="btn-send" id="btnEnviar" disabled>Enviar p/ Cozinha</button>
+  </div>
+
+  <script>
+    const cart = [];
+    const money = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    document.querySelectorAll(".cat").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".cat").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const c = b.dataset.c;
+        document.querySelectorAll(".menu-item").forEach((it) => {
+          it.classList.toggle("hidden", c !== "todos" && it.dataset.c !== c);
+        });
+      });
+    });
+
+    const syncCart = () => {
+      const total = cart.reduce((s, i) => s + i.p, 0);
+      document.getElementById("qtd").textContent = cart.length;
+      document.getElementById("totalVal").textContent = money(total);
+      document.getElementById("btnEnviar").disabled = cart.length === 0;
+    };
+
+    document.querySelectorAll(".btn-add").forEach((b) => {
+      b.addEventListener("click", () => {
+        cart.push({ n: b.dataset.n, p: Number(b.dataset.p) });
+        syncCart();
+      });
+    });
+
+    document.getElementById("btnEnviar").addEventListener("click", () => {
+      const total = cart.reduce((s, i) => s + i.p, 0);
+      const resumo = cart.map((i) => i.n).join(" • ");
+      document.getElementById("tracker").classList.add("show");
+      document.getElementById("pdvM1Items").textContent = resumo;
+      document.getElementById("pdvM1Total").textContent = money(total);
+      document.getElementById("pdvM1Badge").textContent = "Novo Pedido!";
+      document.getElementById("trackerMsg").textContent = "Pedido recebido no PDV da cozinha!";
+      setTimeout(() => {
+        document.getElementById("st2").classList.add("done");
+        document.getElementById("trackerMsg").textContent = "A cozinha já está preparando seu pedido...";
+        document.getElementById("pdvM1Badge").textContent = "Em Preparo";
+      }, 1600);
+      setTimeout(() => {
+        document.getElementById("st3").classList.add("done");
+        document.getElementById("trackerMsg").textContent = "Pedido pronto! Saindo para a Mesa 01.";
+        document.getElementById("pdvM1Badge").textContent = "Entregue";
+        document.getElementById("pdvMesa01").className = "mesa-card ready";
+      }, 3600);
+      cart.length = 0;
+      syncCart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const vMesa = document.getElementById("viewMesa");
+    const vPdv = document.getElementById("viewPdv");
+    const bMesa = document.getElementById("btnViewMesa");
+    const bPdv = document.getElementById("btnViewPdv");
+    const bar = document.getElementById("bottomBar");
+
+    bMesa.addEventListener("click", () => {
+      bMesa.classList.add("active"); bPdv.classList.remove("active");
+      vMesa.classList.remove("hidden-view"); vPdv.classList.add("hidden-view");
+      bar.style.display = "flex";
+    });
+    bPdv.addEventListener("click", () => {
+      bPdv.classList.add("active"); bMesa.classList.remove("active");
+      vPdv.classList.remove("hidden-view"); vMesa.classList.add("hidden-view");
+      bar.style.display = "none";
+    });
+  </script>
+</body>
+</html>

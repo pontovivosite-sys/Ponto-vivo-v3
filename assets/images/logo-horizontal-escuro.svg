@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="460" height="120">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@500;600&amp;display=swap');
+      .brand-ponto { font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+      .brand-vivo { font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; font-weight: 700; letter-spacing: -0.03em; }
+      .brand-tag { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 600; letter-spacing: 0.14em; }
+    </style>
+  </defs>
+  <g transform="translate(14, 14) scale(0.9)">
+    <!-- Corpo geometrico: fusao de Pin de localizacao + letra P moderna -->
+    <path d="M 18 14
+             L 56 14
+             C 76 14, 90 27, 90 46
+             C 90 65, 76 78, 56 78
+             L 38 78
+             L 38 92
+             C 38 95.5, 35.5 98, 32 98
+             L 24 98
+             C 20.5 98, 18 95.5, 18 92
+             Z
+             M 38 32
+             L 38 60
+             L 55 60
+             C 64.5 60, 71 54.5, 71 46
+             C 71 37.5, 64.5 32, 55 32
+             Z"
+          fill="#3B82F6" fill-rule="evenodd"/>
+    <!-- Ponto Vivo: nucleo circular de presenca ativa 24h -->
+    <circle cx="54" cy="46" r="10.5" fill="#34D399"/>
+    <!-- Pulso digital minimalista no canto superior direito -->
+    <path d="M 81 10 C 87 10, 92 15, 92 21"
+          fill="none" stroke="#34D399" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <text x="126" y="76" font-size="60">
+    <tspan class="brand-ponto" fill="#FFFFFF">Ponto</tspan><tspan class="brand-vivo" fill="#34D399">Vivo</tspan>
+  </text>
+  
+</svg>

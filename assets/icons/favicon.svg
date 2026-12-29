@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+  <g transform="translate(8, 10) scale(1.0)">
+    <!-- Corpo geometrico: fusao de Pin de localizacao + letra P moderna -->
+    <path d="M 18 14
+             L 56 14
+             C 76 14, 90 27, 90 46
+             C 90 65, 76 78, 56 78
+             L 38 78
+             L 38 92
+             C 38 95.5, 35.5 98, 32 98
+             L 24 98
+             C 20.5 98, 18 95.5, 18 92
+             Z
+             M 38 32
+             L 38 60
+             L 55 60
+             C 64.5 60, 71 54.5, 71 46
+             C 71 37.5, 64.5 32, 55 32
+             Z"
+          fill="#1D4ED8" fill-rule="evenodd"/>
+    <!-- Ponto Vivo: nucleo circular de presenca ativa 24h -->
+    <circle cx="54" cy="46" r="10.5" fill="#10B981"/>
+    <!-- Pulso digital minimalista no canto superior direito -->
+    <path d="M 81 10 C 87 10, 92 15, 92 21"
+          fill="none" stroke="#10B981" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PontoVivo — Sites, Apps de Pedidos &amp; PDV de Alto Impacto</title>
+  <meta name="description" content="A PontoVivo cria sites profissionais, aplicativos próprios de pedidos e sistemas de PDV para negócios locais. Teste nossos 6 projetos ao vivo — a partir de R$ 49,90/mês.">
+  <meta name="theme-color" content="#112546">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <!-- Open Graph / Twitter: ao publicar, troque og:url e og:image pela URL absoluta do domínio final -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="PontoVivo">
+  <meta property="og:title" content="PontoVivo — Sites, Apps de Pedidos &amp; PDV de Alto Impacto">
+  <meta property="og:description" content="Sites profissionais, aplicativos próprios de pedidos e sistemas de PDV para negócios locais. Teste nossos 6 projetos ao vivo — a partir de R$ 49,90/mês.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PontoVivo — sites e apps que geram pedidos">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PontoVivo — Sites, Apps de Pedidos &amp; PDV de Alto Impacto">
+  <meta name="twitter:description" content="Sites profissionais, aplicativos próprios de pedidos e sistemas de PDV para negócios locais, a partir de R$ 49,90/mês.">
+  <meta name="twitter:image" content="assets/images/og-image.jpg">
+  <script>
+    // Abertura circular da hero: só na primeira visita da sessão e sem movimento reduzido
+    document.documentElement.classList.add("js-anim");
+    try {
+      if (!sessionStorage.getItem("pv-intro") &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("pv-intro");
+        sessionStorage.setItem("pv-intro", "1");
+      }
+    } catch (e) { /* sem sessionStorage, sem abertura */ }
+  </script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}.hero-reveal{display:none!important}</style></noscript>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand-link" aria-label="PontoVivo — Início">
+        <img src="assets/images/logo-horizontal-escuro.svg" alt="PontoVivo" class="brand-logo" width="156" height="40">
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#impacto">Impacto</a>
+        <a href="#bento-showcase">Mostruário Interativo</a>
+        <a href="#vitrine-apps">Apps em Ação</a>
+        <a href="#planos">Planos</a>
+        <a href="#contato" class="btn-header">Falar Agora <span>→</span></a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+    <nav class="nav-mobile" id="menu-mobile" aria-label="Menu" hidden>
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <a href="#impacto">Impacto</a>
+      <a href="#bento-showcase">Mostruário Interativo</a>
+      <a href="#vitrine-apps">Apps em Ação</a>
+      <a href="#planos">Planos</a>
+      <a href="#contato" class="btn-yellow">Falar no WhatsApp →</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. HERO DE ALTO IMPACTO (Inspirado em BrandX) -->
+    <section class="hero">
+      <div class="hero-reveal" aria-hidden="true">
+        <img src="assets/images/logo-horizontal-escuro.svg" alt="" width="220" height="57">
+      </div>
+      <div class="hero-glow glow-a" data-parallax="0.16" aria-hidden="true"></div>
+      <div class="hero-glow glow-b" data-parallax="-0.10" aria-hidden="true"></div>
+      <div class="hero-ring ring-a" data-parallax="0.28" aria-hidden="true"></div>
+      <div class="hero-ring ring-b" data-parallax="-0.20" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="hero-kicker">AGÊNCIA DIGITAL PARA NEGÓCIOS LOCAIS</span>
+          <h1>
+            CRIAMOS SITES &amp; APPS QUE
+            <span class="highlight-yellow">GERAM PEDIDOS.</span>
+          </h1>
+          <p class="hero-desc">
+            Design moderno, aplicativos próprios sem taxa por venda e geração de imagens profissionais dos seus itens — 100% personalizável para destacar sua marca no celular do cliente.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#bento-showcase" class="btn-yellow btn-circle-arrow">
+              <span>TESTAR APPS AO VIVO</span>
+              <i>→</i>
+            </a>
+            <a href="#planos" class="btn-outline-white">VER PLANOS</a>
+          </div>
+
+          <div class="hero-badges" data-stagger>
+            <div class="h-badge">
+              <span class="hb-icon">⚡</span>
+              <div><strong>Rápido no Celular</strong><small>Zero app pesado</small></div>
+            </div>
+            <div class="h-badge">
+              <span class="hb-icon">🎨</span>
+              <div><strong>100% Personalizado</strong><small>Sua logo e cores</small></div>
+            </div>
+            <div class="h-badge">
+              <span class="hb-icon">📸</span>
+              <div><strong>Imagens Inclusas</strong><small>Geramos seus itens</small></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3D Inclinado (Assinatura BrandX) -->
+        <div class="hero-stage reveal">
+          <div class="tilted-showcase tilt-card">
+            <img src="assets/images/portfolio/brasa-burger.jpg" alt="Brasa Burger App" class="stage-img-main" fetchpriority="high" decoding="async">
+            <div class="stage-overlay">
+              <span class="stage-tag">SEM TAXA POR VENDA</span>
+              <strong>PEDIDO DIRETO NO WHATSAPP</strong>
+              <a href="#bento-showcase" class="stage-link">Testar agora →</a>
+            </div>
+          </div>
+
+          <div class="metric-float-card float-anim">
+            <small>PLANO MENSAL</small>
+            <strong>R$ 49,90</strong>
+            <div class="mini-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de segmentos (estilo Trusted Bar do BrandX) -->
+      <div class="container">
+        <div class="trust-bar">
+          <span class="trust-label">Feito para:</span>
+          <div class="trust-items">
+            <span>Hamburguerias</span>
+            <span>Açaiterias</span>
+            <span>Restaurantes</span>
+            <span>Farmácias</span>
+            <span>Lojas Locais</span>
+            <span>Barbearias &amp; PDV</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLOCO SPLIT 50/50 (Inspirado em BrandX: Cinza Lona + Amarelo Cinturão) -->
+    <section class="split-impact" id="impacto">
+      <div class="container">
+        <div class="split-frame reveal">
+          <div class="split-left">
+            <h2>IDEIAS FORTES.<br><span>IMPACTO REAL.</span></h2>
+            <p class="scroll-linked-text">Não criamos apenas um link bonito. Construímos uma vitrine que organiza seu atendimento, elimina gargalos no WhatsApp e eleva o padrão da sua marca.</p>
+
+            <div class="split-metrics" data-stagger>
+              <div>
+                <strong>R$ 49,90</strong>
+                <span>Por mês no plano completo</span>
+              </div>
+              <div>
+                <strong>0%</strong>
+                <span>Comissão por pedido</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Com a cara da sua loja</span>
+              </div>
+            </div>
+
+            <a href="#bento-showcase" class="btn-dark-pill">
+              <span>EXPLORAR PROJETOS</span>
+              <i>→</i>
+            </a>
+          </div>
+
+          <div class="split-right">
+            <div class="split-phone-wrap float-anim">
+              <img src="assets/images/portfolio/varandinha-nordestina.jpg" alt="App Varandinha Nordestina" loading="lazy" decoding="async">
+            </div>
+            <div class="split-right-copy">
+              <h3>SEU NEGÓCIO<br>NO TOPO.</h3>
+              <p>Visual de grande marca.<br>Preço de negócio local.</p>
+              <a href="#contato" class="btn-black-pill">PEDIR PRÉVIA →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Faixas Coloridas Horizontais (Assinatura BrandX) -->
+        <div class="ribbon-grid" data-stagger>
+          <article class="ribbon-item r1">
+            <strong>Apps de Pedidos</strong>
+            <p>Cardápio interativo com sacola e envio pronto no WhatsApp.</p>
+          </article>
+          <article class="ribbon-item r2">
+            <strong>Sites &amp; Vitrines</strong>
+            <p>Presença profissional no Google para lojas e serviços locais.</p>
+          </article>
+          <article class="ribbon-item r3">
+            <strong>PDV &amp; QR de Mesa</strong>
+            <p>Controle de mesas, cozinha e caixa direto no celular ou PC.</p>
+          </article>
+          <article class="ribbon-item r4">
+            <strong>Geração de Imagens</strong>
+            <p>Criamos fotos profissionais dos seus pratos e produtos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BENTO GRID INTERATIVO COM IPHONE AO VIVO (Inspirado em PULSE) -->
+    <section class="bento-section" id="bento-showcase">
+      <div class="container">
+        <div class="bento-head reveal">
+          <div>
+            <span class="bento-kicker">MOSTRUÁRIO INTERATIVO • CLIQUE E EXPERIMENTE</span>
+            <h2>Escolha um projeto e teste direto no celular ao lado</h2>
+          </div>
+          <a href="#contato" class="btn-blue-circle">
+            <span>Quero no meu negócio</span>
+            <i>→</i>
+          </a>
+        </div>
+
+        <!-- Barra de 5 Botões-Ícone estilo PULSE -->
+        <div class="pulse-nav-bar reveal" role="group" aria-label="Filtrar categoria">
+          <button type="button" class="pulse-nav-btn active" data-filter="todos" aria-pressed="true">
+            <span class="p-ico">✦</span>
+            <small>Todos (6)</small>
+          </button>
+          <button type="button" class="pulse-nav-btn" data-filter="burger" aria-pressed="false">
+            <span class="p-ico">🍔</span>
+            <small>Burgers</small>
+          </button>
+          <button type="button" class="pulse-nav-btn" data-filter="acai" aria-pressed="false">
+            <span class="p-ico">🍨</span>
+            <small>Açaiteria</small>
+          </button>
+          <button type="button" class="pulse-nav-btn" data-filter="regional" aria-pressed="false">
+            <span class="p-ico">🍲</span>
+            <small>Regional</small>
+          </button>
+          <button type="button" class="pulse-nav-btn" data-filter="pdv" aria-pressed="false">
+            <span class="p-ico">🖥️</span>
+            <small>PDV &amp; QR</small>
+          </button>
+        </div>
+
+        <!-- Grade Bento (Esquerda: 6 cards 3x2) + iPhone Interativo Ao Vivo (Direita) -->
+        <div class="bento-workspace">
+          <div class="bento-grid" id="bentoGrid" data-stagger>
+            <button type="button" class="bento-card active" aria-pressed="true" data-cat="regional" data-url="demos/varandinha-nordestina/index.html" data-name="Varandinha Nordestina">
+              <div class="bento-card-top">
+                <span class="b-tag">Delivery</span>
+                <h3>Varandinha Nordestina</h3>
+              </div>
+              <div class="bento-thumb">
+                <img src="assets/images/portfolio/varandinha-nordestina.jpg" alt="Varandinha Nordestina" loading="lazy" decoding="async">
+              </div>
+            </button>
+
+            <button type="button" class="bento-card" aria-pressed="false" data-cat="burger" data-url="demos/mana-burguer/index.html" data-name="Maná Burguer Mobile">
+              <div class="bento-card-top">
+                <span class="b-tag">Hamburgueria</span>
+                <h3>Maná Burguer</h3>
+              </div>
+              <div class="bento-thumb">
+                <img src="assets/images/portfolio/mana-burguer.jpg" alt="Maná Burguer" loading="lazy" decoding="async">
+              </div>
+            </button>
+
+            <button type="button" class="bento-card" aria-pressed="false" data-cat="acai" data-url="demos/brisa-do-sol-acai/index.html" data-name="Brisa do Sol Açaí">
+              <div class="bento-card-top">
+                <span class="b-tag">Açaiteria</span>
+                <h3>Brisa do Sol Açaí</h3>
+              </div>
+              <div class="bento-thumb">
+                <img src="assets/images/portfolio/brisa-do-sol-acai.jpg" alt="Brisa do Sol Açaí" loading="lazy" decoding="async">
+              </div>
+            </button>
+
+            <button type="button" class="bento-card" aria-pressed="false" data-cat="regional" data-url="demos/a-dona-sertaneja/index.html" data-name="A Dona Sertaneja">
+              <div class="bento-card-top">
+                <span class="b-tag">Gastronomia</span>
+                <h3>A Dona Sertaneja</h3>
+              </div>
+              <div class="bento-thumb">
+                <img src="assets/images/portfolio/a-dona-sertaneja.jpg" alt="A Dona Sertaneja" loading="lazy" decoding="async">
+              </div>
+            </button>
+
+            <button type="button" class="bento-card" aria-pressed="false" data-cat="burger" data-url="demos/brasa-burger/index.html" data-name="Brasa Burger">
+              <div class="bento-card-top">
+                <span class="b-tag">Smash Burger</span>
+                <h3>Brasa Burger</h3>
+              </div>
+              <div class="bento-thumb">
+                <img src="assets/images/portfolio/brasa-burger.jpg" alt="Brasa Burger" loading="lazy" decoding="async">
+              </div>
+            </button>
+
+            <button type="button" class="bento-card" aria-pressed="false" data-cat="pdv" data-url="demos/marcos-lanches/index.html" data-name="Marcos Lanches — QR &amp; PDV">
+              <div class="bento-card-top">
+                <span class="b-tag b-tag-yellow">PDV + QR</span>
+                <h3>Marcos Lanches</h3>
+              </div>
+              <div class="bento-thumb">
+                <img src="assets/images/portfolio/marcos-lanches.jpg" alt="Marcos Lanches" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </div>
+
+          <!-- iPhone Interativo Ao Vivo (Assinatura PULSE) -->
+          <div class="pulse-phone-column">
+            <div class="pulse-phone-shell">
+              <div class="phone-dynamic-island"></div>
+              <div class="phone-live-header">
+                <strong id="livePhoneName">Varandinha Nordestina</strong>
+                <a href="demos/varandinha-nordestina/index.html" target="_blank" rel="noopener noreferrer" id="livePhoneExternal">Tela cheia ↗</a>
+              </div>
+              <iframe loading="lazy" id="livePhoneFrame" title="Prévia interativa do projeto selecionado" src="demos/varandinha-nordestina/index.html"></iframe>
+            </div>
+            <p class="phone-caption">Clique em qualquer card ao lado para trocar o app ao vivo dentro do celular.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VITRINE DE 4 SMARTPHONES LADO A LADO (Inspirado em BrandX "MODERN ADS DESIGN") -->
+    <section class="phones-showcase" id="vitrine-apps">
+      <div class="container">
+        <div class="phones-header reveal">
+          <h2>APPS &amp; SITES <span>EM AÇÃO</span></h2>
+          <p>Clique em qualquer tela para abrir e experimentar em tela cheia.</p>
+          <div class="phones-nav">
+            <button type="button" class="phones-arrow" data-phones-prev aria-label="Ver apps anteriores">←</button>
+            <button type="button" class="phones-arrow" data-phones-next aria-label="Ver próximos apps">→</button>
+          </div>
+        </div>
+
+        <div class="four-phones-grid" id="phonesTrack" data-stagger aria-label="Apps em ação — arraste para o lado no computador">
+          <a href="demos/varandinha-nordestina/index.html" target="_blank" rel="noopener noreferrer" class="mini-phone tilt-card">
+            <div class="mini-phone-notch"></div>
+            <img src="assets/images/portfolio/varandinha-nordestina.jpg" alt="Varandinha Nordestina" loading="lazy" decoding="async">
+            <span class="mini-phone-cta">Testar Varandinha →</span>
+          </a>
+
+          <a href="demos/mana-burguer/index.html" target="_blank" rel="noopener noreferrer" class="mini-phone tilt-card">
+            <div class="mini-phone-notch"></div>
+            <img src="assets/images/portfolio/mana-burguer.jpg" alt="Maná Burguer" loading="lazy" decoding="async">
+            <span class="mini-phone-cta">Testar Maná Burguer →</span>
+          </a>
+
+          <a href="demos/brasa-burger/index.html" target="_blank" rel="noopener noreferrer" class="mini-phone tilt-card">
+            <div class="mini-phone-notch"></div>
+            <img src="assets/images/portfolio/brasa-burger.jpg" alt="Brasa Burger" loading="lazy" decoding="async">
+            <span class="mini-phone-cta">Testar Brasa Burger →</span>
+          </a>
+
+          <a href="demos/brisa-do-sol-acai/index.html" target="_blank" rel="noopener noreferrer" class="mini-phone tilt-card">
+            <div class="mini-phone-notch"></div>
+            <img src="assets/images/portfolio/brisa-do-sol-acai.jpg" alt="Brisa do Sol Açaí" loading="lazy" decoding="async">
+            <span class="mini-phone-cta">Testar Brisa do Sol →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PLANOS & CONTATO -->
+    <section class="plans-section" id="planos">
+      <div class="container">
+        <div class="bento-head reveal">
+          <div>
+            <span class="bento-kicker">INVESTIMENTO TRANSPARENTE</span>
+            <h2>Escolha o formato ideal para o seu negócio</h2>
+          </div>
+        </div>
+
+        <div class="plans-grid" data-stagger>
+          <article class="plan-card plan-featured tilt-card">
+            <span class="plan-badge">Mais Escolhido</span>
+            <h3>Plano Tudo Incluso</h3>
+            <div class="plan-price"><strong>R$ 49,90</strong><span>/mês</span></div>
+            <p>Site, App de Pedidos ou PDV sempre atualizado, 100% personalizável e com geração de imagens dos itens.</p>
+            <ul>
+              <li>Personalização completa com logo e cores</li>
+              <li>Geração profissional de imagens dos seus itens</li>
+              <li>Atualizações de cardápio, preços e suporte</li>
+              <li>Taxa única de criação: R$ 149,00</li>
+              <li><strong>Bônus:</strong> no Trimestral (R$ 149,70 no Pix), a criação sai <strong>GRÁTIS</strong></li>
+            </ul>
+            <a href="#contato" class="btn-yellow btn-block" data-solucao="Plano Tudo Incluso (R$ 49,90/mês)">Quero este plano →</a>
+          </article>
+
+          <article class="plan-card tilt-card">
+            <span class="plan-badge badge-lona">Sem Mensalidade</span>
+            <h3>Site Definitivo</h3>
+            <div class="plan-price"><strong>R$ 690</strong><span>pagamento único</span></div>
+            <p>Para quem prefere pagar uma única vez e ter o projeto pronto, leve e seu (manutenção futura só se precisar).</p>
+            <ul>
+              <li>Design exclusivo e responsivo no celular</li>
+              <li>Integração direta com WhatsApp e Google Maps</li>
+              <li>Sem mensalidade obrigatória</li>
+              <li>Pagamento facilitado (50% entrada + 50% entrega)</li>
+            </ul>
+            <a href="#contato" class="btn-dark-pill btn-block" data-solucao="Site Definitivo (R$ 690 único)"><span>Quero o Site Definitivo</span><i>→</i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact-section" id="contato">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="hero-kicker">VAMOS COMEÇAR HOJE</span>
+          <h2>Receba uma prévia com a cara da sua empresa no celular.</h2>
+          <p>Preencha ao lado e envie no nosso WhatsApp. Em pouco tempo você testa como o seu negócio pode se destacar.</p>
+          <a href="#" class="wa-direct-link" data-whatsapp-link>WhatsApp: (84) 98706-5678 →</a>
+        </div>
+
+        <form class="contact-form reveal" id="form-contato">
+          <div class="field">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ex.: João Silva" required>
+          </div>
+          <div class="field">
+            <label for="empresa">Nome da empresa / loja</label>
+            <input type="text" id="empresa" name="empresa" autocomplete="organization" placeholder="Ex.: Hamburgueria do Bairro" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="segmento">Segmento</label>
+              <input type="text" id="segmento" name="segmento" placeholder="Ex.: Açaí, Lanches, Loja..." required>
+            </div>
+            <div class="field">
+              <label for="solucao">Interesse</label>
+              <select id="solucao">
+                <option value="Plano Tudo Incluso (R$ 49,90/mês)">Plano Tudo Incluso (R$ 49,90/mês)</option>
+                <option value="Site Definitivo (R$ 690 único)">Site Definitivo (R$ 690 único)</option>
+                <option value="App Próprio de Pedidos">App Próprio de Pedidos</option>
+                <option value="PDV & QR Code de Mesa">PDV &amp; QR Code de Mesa</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-yellow btn-block">Enviar pedido de prévia no WhatsApp →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/images/logo-horizontal-escuro.svg" alt="PontoVivo" width="140" height="36">
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="#impacto">Impacto</a>
+        <a href="#bento-showcase">Mostruário</a>
+        <a href="#vitrine-apps">Apps em Ação</a>
+        <a href="#planos">Planos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <p>&copy; <span id="ano-atual"></span> PontoVivo — Sites, Apps de Pedidos e PDV para Negócios Locais.</p>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-fab" data-whatsapp-link aria-label="Falar no WhatsApp">
+    <span class="wa-fab-pulse" aria-hidden="true"></span>
+    <span>WhatsApp →</span>
+  </a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

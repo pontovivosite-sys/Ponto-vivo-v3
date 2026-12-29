@@ -1,0 +1,26 @@
+{
+  "name": "Burger Delivery — Cardápio Digital",
+  "short_name": "Burger Delivery",
+  "description": "A vida é muito curta para não comer um hambúrguer hoje! Burguers Artesanais, Petiscos, Baguets, Pastéis, Sucos e Açaí.",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#E8741E",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/images/logo-burger-delivery.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "nextOrderSeq": 1005,
+  "adminPin": "1234",
+  "unavailableItems": [],
+  "accounts": {
+    "84998123401": {
+      "phone": "84998123401",
+      "name": "Camila Ferreira",
+      "address": "Av. Central, 142",
+      "neighborhood": "Centro",
+      "reference": "Próx. à praça",
+      "favorites": [
+        "burger-02"
+      ],
+      "createdAt": "2026-12-14T14:04:27.278Z",
+      "updatedAt": "2026-12-14T14:04:27.278Z"
+    },
+    "84997445512": {
+      "phone": "84997445512",
+      "name": "Lucas Andrade",
+      "address": "Rua das Palmeiras, 88",
+      "neighborhood": "Jardins",
+      "reference": "Casa azul",
+      "favorites": [
+        "burger-11"
+      ],
+      "createdAt": "2026-12-14T14:44:27.278Z",
+      "updatedAt": "2026-12-14T14:44:27.278Z"
+    },
+    "84991883210": {
+      "phone": "84991883210",
+      "name": "Mariana Costa",
+      "address": "",
+      "neighborhood": "",
+      "reference": "",
+      "favorites": [
+        "acai-300"
+      ],
+      "createdAt": "2026-12-14T15:14:27.278Z",
+      "updatedAt": "2026-12-14T15:14:27.278Z"
+    }
+  },
+  "orders": [
+    {
+      "id": "BD-1004",
+      "createdAt": "2026-12-14T15:25:27.278Z",
+      "updatedAt": "2026-12-14T15:25:27.278Z",
+      "status": "preparando",
+      "mode": "delivery",
+      "payment": "Pix",
+      "changeFor": "",
+      "customerName": "Mariana Costa",
+      "phone": "(84) 99188-3210",
+      "address": "Av. Brasil, 210",
+      "neighborhood": "Centro",
+      "reference": "Cond. Solar",
+      "subtotal": 71.8,
+      "serviceFee": 0,
+      "items": [
+        {
+          "productId": "burger-11",
+          "name": "#11 Costela Bruta Especial",
+          "qty": 1,
+          "unitPrice": 39.9,
+          "details": [
+            "Ao ponto"
+          ]
+        },
+        {
+          "productId": "acai-300",
+          "name": "#63 Açaí & Cremes 300 ml",
+          "qty": 1,
+          "unitPrice": 17,
+          "details": [
+            "Açaí",
+            "Cupuaçu",
+            "Granola",
+            "Banana"
+          ]
+        },
+        {
+          "productId": "pastel-carne-sol",
+          "name": "Pastel de Carne de Sol",
+          "qty": 1,
+          "unitPrice": 14.9,
+          "details": [
+            "Tamanho G"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BD-1003",
+      "createdAt": "2026-12-14T14:57:27.278Z",
+      "updatedAt": "2026-12-14T15:19:27.278Z",
+      "status": "concluido",
+      "mode": "mesa",
+      "payment": "Cartão de Crédito",
+      "changeFor": "",
+      "customerName": "Lucas Andrade",
+      "phone": "(84) 99744-5512",
+      "address": "Mesa 04",
+      "neighborhood": "",
+      "reference": "",
+      "subtotal": 100.54,
+      "serviceFee": 9.14,
+      "items": [
+        {
+          "productId": "burger-02",
+          "name": "#02 Nordestino o Brabo",
+          "qty": 2,
+          "unitPrice": 35.5,
+          "details": [
+            "Ao ponto",
+            "Com melaço de cana"
+          ]
+        },
+        {
+          "productId": "suco-35",
+          "name": "#35 Suco de Maracujá",
+          "qty": 2,
+          "unitPrice": 9.5,
+          "details": [
+            "Ao Leite (+ R$ 1,50)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BD-1002",
+      "createdAt": "2026-12-14T14:11:27.278Z",
+      "updatedAt": "2026-12-14T14:39:27.278Z",
+      "status": "concluido",
+      "mode": "retirada",
+      "payment": "Pix",
+      "changeFor": "",
+      "customerName": "Camila Ferreira",
+      "phone": "(84) 99812-3401",
+      "address": "",
+      "neighborhood": "",
+      "reference": "",
+      "subtotal": 66.8,
+      "serviceFee": 0,
+      "items": [
+        {
+          "productId": "burger-06",
+          "name": "#06 Smash Triplo",
+          "qty": 1,
+          "unitPrice": 37.9,
+          "details": [
+            "Ao ponto"
+          ]
+        },
+        {
+          "productId": "petisco-15",
+          "name": "#15 Batata c/ Bacon e Cheddar",
+          "qty": 1,
+          "unitPrice": 24.8,
+          "details": []
+        }
+      ]
+    }
+  ],
+  "expenses": [],
+  "supplyCosts": {}
+}
